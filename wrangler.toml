@@ -3,6 +3,9 @@ main = "src/index.js"
 compatibility_date = "2025-06-01"
 
 # Only the /clear path is intercepted by this Worker; everything else on the
-# proxied GitHub Pages origin passes through untouched.
+# proxied GitHub Pages origin passes through untouched. zone_name is required so
+# wrangler can attach the path route to the lite.auditomatic.org zone.
 [[routes]]
 pattern = "lite.auditomatic.org/clear"
+zone_name = "auditomatic.org"
+

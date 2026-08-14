@@ -1,0 +1,8 @@
+name = "auditomatic-clear"
+main = "src/index.js"
+compatibility_date = "2025-06-01"
+
+# Only the /clear path is intercepted by this Worker; everything else on the
+# proxied GitHub Pages origin passes through untouched.
+[[routes]]
+pattern = "lite.auditomatic.org/clear"

@@ -2,6 +2,10 @@ name = "auditomatic-clear"
 main = "src/index.js"
 compatibility_date = "2025-06-01"
 
+# Opt out of Wrangler telemetry project-wide (applies to every Cloudflare
+# Workers Builds deploy and local deploys). See workers-sdk telemetry.md.
+send_metrics = false
+
 # Only the /clear path is intercepted by this Worker; everything else on the
 # proxied GitHub Pages origin passes through untouched. zone_name is required so
 # wrangler can attach the path route to the lite.auditomatic.org zone.

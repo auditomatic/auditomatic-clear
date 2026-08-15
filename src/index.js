@@ -18,9 +18,15 @@ export default {
     const url = new URL(request.url)
 
     if (url.pathname === "/clear") {
-      return Response.redirect(new URL("/", url), 302, {
+      // Response.redirect(url, 302, { headers }) IGNORES the headers init in the
+      // Workers runtime — the third argument is not part of that signature — so
+      // Clear-Site-Data would be silently dropped. Build the 302 explicitly.
+      return new Response(null, {
+        status: 302,
         headers: {
-          "Clear-Site-Data": '"cache", "cookies", "storage"'
+          Location: "/",
+          "Clear-Site-Data": '"cache", "cookies", "storage"',
+          "Cache-Control": "no-store"
         }
       })
     }

@@ -1,0 +1,11 @@
+{
+  "name": "auditomatic-clear",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "deploy": "WRANGLER_SEND_METRICS=false DO_NOT_TRACK=1 npx wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4"
+  }
+}
